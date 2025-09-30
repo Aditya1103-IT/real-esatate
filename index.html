@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estate.io - Find The House Of Your Dreams</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .bg-hero {
+      background-color: #0B1220;
+      background-image: linear-gradient(180deg, rgba(11,18,32,.6), rgba(11,18,32,.9)),
+        url('https://placehold.co/1600x900/0B1220/FFFFFF?text=Modern+Building');
+      background-size: cover; background-position: center;
+    }
+    /* Mobile menu animation */
+    #mobile-menu { transition: max-height .3s ease, opacity .3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.active { max-height: 500px; opacity: 1; }
+    /* Tab active */
+    .tab-active { border-color: #3B82F6 !important; color: #1F2937 !important; }
+
+
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+  <!-- Header -->
+  <header class="bg-gray-900/95 backdrop-blur sticky top-0 z-50 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-16">
+        <a href="#home" class="flex items-center space-x-2 text-white font-bold text-xl">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-blue-600/90">E</span>
+          <span>Estate.io</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="text-gray-300 hover:text-white transition">Home</a>
+          <a href="#about" class="text-gray-300 hover:text-white transition">About Us</a>
+          <a href="#process" class="text-gray-300 hover:text-white transition">Process</a>
+          <a href="#properties" class="text-gray-300 hover:text-white transition">Properties</a>
+          <a href="#reviews" class="text-gray-300 hover:text-white transition">Reviews</a>
+        </div>
+        <div class="hidden md:flex items-center space-x-3">
+          <button id="sell-house-btn" class="px-4 py-2 rounded-lg text-white hover:bg-gray-800 transition">Sell House</button>
+          <button id="find-house-btn" class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-gray-600 transition">Find House</button>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden text-white p-2 rounded hover:bg-gray-800" aria-label="Toggle menu">
+          <i id="menu-icon" data-lucide="menu"></i>
+        </button>
+      </nav>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden bg-gray-900 border-t border-gray-800">
+      <div class="px-4 py-3 space-y-2">
+        <a href="#home" class="block text-gray-300 hover:text-white text-center py-2">Home</a>
+        <a href="#about" class="block text-gray-300 hover:text-white text-center py-2">About Us</a>
+        <a href="#process" class="block text-gray-300 hover:text-white text-center py-2">Process</a>
+        <a href="#properties" class="block text-gray-300 hover:text-white text-center py-2">Properties</a>
+        <a href="#reviews" class="block text-gray-300 hover:text-white text-center py-2">Reviews</a>
+        <div class="flex flex-col space-y-2 pt-2">
+          <button id="sell-house-btn-mobile" class="px-4 py-2 rounded-lg text-white hover:bg-gray-800 transition">Sell House</button>
+          <button id="find-house-btn-mobile" class="px-4 py-2 rounded-lg bg-gray-700 text-white hover:bg-gray-600 transition">Find House</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="bg-hero">
+      <div class="bg-gradient-to-b from-black/40 to-black/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 text-center text-white">
+          <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-4">Find The House Of Your Dreams</h1>
+          <p class="text-lg md:text-xl max-w-2xl mx-auto text-gray-200">Best deals in property with verified clients and transparent process to keep everyone happy.</p>
+          <div class="mt-8 p-4 md:p-6 bg-white/10 backdrop-blur rounded-xl shadow-lg border border-white/10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div class="relative">
+                <select id="location-select" class="w-full bg-white/10 text-white p-3 rounded-lg appearance-none pr-10 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  <option class="text-gray-900">New York, USA</option>
+                  <option class="text-gray-900">London, UK</option>
+                  <option class="text-gray-900">Tokyo, Japan</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-300">
+                  <i data-lucide="chevron-down"></i>
+                </div>
+              </div>
+              <div class="relative">
+                <select id="property-type-select" class="w-full bg-white/10 text-white p-3 rounded-lg appearance-none pr-10 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  <option class="text-gray-900">Apartment</option>
+                  <option class="text-gray-900">House</option>
+                  <option class="text-gray-900">Villa</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-300">
+                  <i data-lucide="chevron-down"></i>
+                </div>
+              </div>
+              <button id="search-btn" class="px-4 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 active:scale-[.99] font-semibold transition">Search</button>
+            </div>
+          </div>
+          <div class="flex justify-center items-center gap-6 mt-6 text-gray-200">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i><span>Lower taxes on services</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="user-check" class="w-5 h-5 text-blue-400"></i><span>Verified clients only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">We Help People Find Best Opportunities</h2>
+          <p class="text-gray-600 mb-6">Estate.io is a global leader in property services with repeated recognition for customer support and sales excellence.</p>
+          <div class="flex gap-10 mb-8">
+            <div><p class="text-4xl font-bold text-blue-600">15</p><p class="text-gray-500">Years Experience</p></div>
+            <div><p class="text-4xl font-bold text-blue-600">153</p><p class="text-gray-500">Sold Properties</p></div>
+            <div><p class="text-4xl font-bold text-blue-600">52+</p><p class="text-gray-500">Awards</p></div>
+          </div>
+          <button id="discount-btn" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">Get Personal Discount</button>
+        </div>
+        <div class="relative">
+          <div class="grid grid-cols-2 gap-4">
+            <img src="assets/img/real-estate-4-6-2x.jpg" alt="Architectural Building 1" class="rounded-lg shadow col-span-1 h-full object-cover">
+            <div class="space-y-4">
+              <img src="assets/img/real-estate-5-3-thumbnail-2x.jpg" alt="Architectural Building 2" class="rounded-lg shadow">
+              <img src="assets/img/real-estate-5-4-thumbnail-2x.jpg" alt="Architectural Building 3" class="rounded-lg shadow">
+            </div>
+          </div>
+          <div class="absolute -bottom-8 -right-4 md:-right-8 md:bottom-1/2 md:translate-y-1/2 bg-white rounded-xl shadow-lg p-5 w-64 border">
+            <p class="text-sm text-gray-500">Price</p>
+            <p class="text-2xl font-bold text-blue-600 mb-3">USD 760,320.00</p>
+            <div class="flex justify-between text-sm text-gray-600 border-t pt-3">
+              <span>Area</span><span>1,371 m²</span>
+            </div>
+            <div class="flex justify-between text-sm text-gray-600 mt-1">
+              <span>Price per m²</span><span>USD 3,212.50</span>
+            </div>
+            <button id="request-call-btn" class="w-full mt-4 px-4 py-2 rounded bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold transition">Request a Call</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-8">Providing The Best Process Experience</h2>
+          <div class="space-y-8">
+            <div class="flex items-start gap-5">
+              <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold">01</div>
+              <div><h3 class="text-xl font-semibold">Briefing</h3><p class="text-gray-600">Our expert visits the property and begins a thorough analysis.</p></div>
+            </div>
+            <div class="flex items-start gap-5">
+              <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold">02</div>
+              <div><h3 class="text-xl font-semibold">Cost Estimate</h3><p class="text-gray-600">After sessions, a transparent total cost is agreed with the customer.</p></div>
+            </div>
+            <div class="flex items-start gap-5">
+              <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold">03</div>
+              <div><h3 class="text-xl font-semibold">Contract Signing</h3><p class="text-gray-600">All conditions are validated so every step is secure and documented.</p></div>
+            </div>
+          </div>
+        </div>
+        <img src="assets/img/real-estate-3-2x.jpg" alt="Modern Building Exterior" class="rounded-xl shadow w-full h-auto object-cover">
+      </div>
+    </section>
+
+    <!-- Properties -->
+    <section id="properties" class="py-16 md:py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Properties On Sale</h2>
+            <p class="text-gray-600">Check the best and featured properties selected by our team.</p>
+          </div>
+          <button id="view-all-btn" class="hidden md:inline-flex px-4 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition">View All Properties</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="mb-8 border-b">
+          <nav id="properties-tabs" class="flex flex-wrap -mb-px text-gray-500">
+            <button data-filter="commercial" class="py-3 px-3 md:px-4 border-b-2 border-transparent hover:text-gray-800 hover:border-gray-300 font-semibold tab-active">Commercial</button>
+            <button data-filter="industrial" class="py-3 px-3 md:px-4 border-b-2 border-transparent hover:text-gray-800 hover:border-gray-300 font-semibold">Industrial</button>
+            <button data-filter="agriculture" class="py-3 px-3 md:px-4 border-b-2 border-transparent hover:text-gray-800 hover:border-gray-300 font-semibold">Agriculture</button>
+            <button data-filter="residential" class="py-3 px-3 md:px-4 border-b-2 border-transparent hover:text-gray-800 hover:border-gray-300 font-semibold">Residential</button>
+            <button data-filter="all" class="py-3 px-3 md:px-4 border-b-2 border-transparent hover:text-gray-800 hover:border-gray-300 font-semibold">All</button>
+          </nav>
+        </div>
+
+        <!-- Grid -->
+        <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <article class="rounded-lg shadow hover:shadow-lg transition overflow-hidden border property-card" data-category="commercial">
+            <div class="relative">
+              <div class="w-full h-56 bg-center bg-cover" style="background-image:url('assets/img/real-estate-4-1-2x.jpg');"></div>
+              <div class="absolute top-2 right-2 flex gap-2">
+                <span class="bg-black/60 text-white text-xs font-semibold px-2 py-1 rounded">12 photos</span>
+                <span class="bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded">Featured</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-semibold">Flat near the central business center</h3>
+              <p class="text-gray-500">Compton, US</p>
+              <p class="text-2xl font-bold text-blue-600 mt-3">USD 230,190.00</p>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rounded-lg shadow hover:shadow-lg transition overflow-hidden border property-card" data-category="commercial">
+            <div class="relative">
+              <div class="w-full h-56 bg-center bg-cover" style="background-image:url('assets/img/real-estate-4-2-2x.jpg');"></div>
+              <div class="absolute top-2 right-2 flex gap-2">
+                <span class="bg-black/60 text-white text-xs font-semibold px-2 py-1 rounded">5 photos</span>
+                <span class="bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded">Featured</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-semibold">House near the sea area with pool</h3>
+              <p class="text-gray-500">Bavaria, Germany</p>
+              <p class="text-2xl font-bold text-blue-600 mt-3">USD 345,092.00</p>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="rounded-lg shadow hover:shadow-lg transition overflow-hidden border property-card" data-category="commercial">
+            <div class="relative">
+              <div class="w-full h-56 bg-center bg-cover" style="background-image:url('assets/img/real-estate-4-3-2x.jpg');"></div>
+              <div class="absolute top-2 right-2 flex gap-2">
+                <span class="bg-black/60 text-white text-xs font-semibold px-2 py-1 rounded">39 photos</span>
+                <span class="bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded">Featured</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-semibold">2 floors special flat with cozy design</h3>
+              <p class="text-gray-500">London, Great Britain</p>
+              <p class="text-2xl font-bold text-blue-600 mt-3">USD 978,217.00</p>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="rounded-lg shadow hover:shadow-lg transition overflow-hidden border property-card" data-category="commercial">
+            <div class="relative">
+              <div class="w-full h-56 bg-center bg-cover" style="background-image:url('assets/img/Large.jpg');"></div>
+              <div class="absolute top-2 right-2 flex gap-2">
+                <span class="bg-black/60 text-white text-xs font-semibold px-2 py-1 rounded">8 photos</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-semibold">Large Industrial Warehouse Space</h3>
+              <p class="text-gray-500">Houston, US</p>
+              <p class="text-2xl font-bold text-blue-600 mt-3">USD 1,250,000.00</p>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="rounded-lg shadow hover:shadow-lg transition overflow-hidden border property-card" data-category="commercial">
+            <div class="relative">
+              <div class="w-full h-56 bg-center bg-cover" style="background-image:url('assets/img/real-estate-4-4-2x.jpg');"></div>
+              <div class="absolute top-2 right-2 flex gap-2">
+                <span class="bg-black/60 text-white text-xs font-semibold px-2 py-1 rounded">15 photos</span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-lg font-semibold">Vast Agricultural Farmland</h3>
+              <p class="text-gray-500">Tuscany, Italy</p>
+              <p class="text-2xl font-bold text-blue-600 mt-3">USD 850,000.00</p>
+            </div>
+          </article>
+
+
+          
+        </div>
+
+        
+
+        <!-- Dream House -->
+        <div class="mt-16">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Dream House With Innovations</h2>
+              <p class="text-gray-600 flex items-center"><i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>Bern, Switzerland</p>
+            </div>
+            <button id="request-call-dream-house-btn" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">Request a Call</button>
+          </div>
+          <div class="rounded-xl border shadow p-6">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+              <div><p class="text-gray-500 text-sm">Price</p><p class="font-bold text-lg text-blue-600">USD 1,056,217.00</p></div>
+              <div><p class="text-gray-500 text-sm">Area</p><p class="font-bold text-lg">420 m²</p></div>
+              <div><p class="text-gray-500 text-sm">Rooms</p><p class="font-bold text-lg">12</p></div>
+              <div><p class="text-gray-500 text-sm">Beds</p><p class="font-bold text-lg">5</p></div>
+              <div><p class="text-gray-500 text-sm">Bathrooms</p><p class="font-bold text-lg">3</p></div>
+            </div> 
+          </div > 
+          <img src="assets/img/real-estate-5-1-2x.jpg" alt="House exterior detail" class="w-full mt-4 rounded-xl shadow">
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Word To Our Customers</h2>
+            <p class="text-gray-600">We appreciate our customers and strive for positive outcomes.</p>
+          </div>
+          <div class="hidden md:flex gap-2">
+            <button id="prev-testimonial" class="p-2 rounded-full border hover:bg-gray-100 transition" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+            <button id="next-testimonial" class="p-2 rounded-full border hover:bg-gray-100 transition" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+          </div>
+        </div>
+        <div class="overflow-hidden">
+          <div id="testimonials-container" class="flex transition-transform duration-500 ease-in-out gap-8">
+            <div class="bg-gray-900 text-white flex-shrink-0 w-full md:w-[calc(50%-1rem)] p-8 rounded-xl">
+              <p class="text-5xl text-gray-500 mb-4">“</p>
+              <h3 class="text-2xl font-bold mb-2">Estate.io is the best platform to sell property.</h3>
+              <p class="text-gray-300 mb-6">Using it for 2 years; fast, secure, and consistently drives great sales.</p>
+              <div class="flex items-center">
+                <img src="https://placehold.co/50x50/FFFFFF/1F2937?text=EP" alt="Edgar Paulino" class="w-12 h-12 rounded-full mr-4">
+                <div><p class="font-semibold">aditya</p><p class="text-sm text-gray-400">Property Seller</p></div>
+              </div>
+            </div>
+            <div class="bg-gray-900 text-white flex-shrink-0 w-full md:w-[calc(50%-1rem)] p-8 rounded-xl">
+              <p class="text-5xl text-gray-500 mb-4">“</p>
+              <h3 class="text-2xl font-bold mb-2">Found the house of my dreams.</h3>
+              <p class="text-gray-300 mb-6">After years of searching, finally found the right one. Thanks for amazing service.</p>
+              <div class="flex items-center">
+                <img src="https://placehold.co/50x50/FFFFFF/1F2937?text=EK" alt="Eva Kiruchi" class="w-12 h-12 rounded-full mr-4">
+                <div><p class="font-semibold">vishal</p><p class="text-sm text-gray-400">Customer</p></div>
+              </div>
+            </div>
+            <div class="bg-gray-900 text-white flex-shrink-0 w-full md:w-[calc(50%-1rem)] p-8 rounded-xl">
+              <p class="text-5xl text-gray-500 mb-4">“</p>
+              <h3 class="text-2xl font-bold mb-2">A seamless, professional experience.</h3>
+              <p class="text-gray-300 mb-6">Smooth from start to finish. The agents are true professionals.</p>
+              <div class="flex items-center">
+                <img src="https://placehold.co/50x50/FFFFFF/1F2937?text=JS" alt="John Smith" class="w-12 h-12 rounded-full mr-4">
+                <div><p class="font-semibold">John Smith</p><p class="text-sm text-gray-400">Investor</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Mobile slider controls -->
+        <div class="flex md:hidden justify-center gap-3 mt-4">
+          <button id="prev-testimonial-m" class="p-2 rounded-full border hover:bg-gray-100 transition" aria-label="Previous"><i data-lucide="chevron-left"></i></button>
+          <button id="next-testimonial-m" class="p-2 rounded-full border hover:bg-gray-100 transition" aria-label="Next"><i data-lucide="chevron-right"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 md:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Subscribe To Our Newsletter</h2>
+        <h3 class="text-3xl md:text-4xl font-extrabold text-blue-600 mb-3">To Receive Best Deals</h3>
+        <p class="text-gray-600 max-w-2xl mx-auto mb-6">Get weekly top offers by email and a personal discount by subscribing.</p>
+        <form id="newsletter-form" class="max-w-md mx-auto p-2 rounded-xl shadow border bg-white flex">
+          <input id="newsletter-email" type="email" placeholder="Enter your email address" class="w-full p-3 rounded-l-md focus:outline-none" required>
+          <button type="submit" class="px-6 py-3 rounded-r-md bg-blue-600 hover:bg-blue-500 text-white font-semibold transition">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-950 text-gray-300 py-8 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="text-xl font-bold text-white">Estate.io</div>
+      <nav class="flex items-center gap-6">
+        <a href="#home" class="hover:text-white transition">Home</a>
+        <a href="#about" class="hover:text-white transition">About Us</a>
+        <a href="#process" class="hover:text-white transition">Process</a>
+        <a href="#properties" class="hover:text-white transition">Properties</a>
+        <a href="#reviews" class="hover:text-white transition">Reviews</a>
+      </nav>
+      <div class="flex gap-4 text-gray-400">
+        <a href="#" class="hover:text-white"><i data-lucide="twitter"></i></a>
+        <a href="#" class="hover:text-white"><i data-lucide="instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/60 z-[60] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-content" class="bg-white rounded-xl shadow-xl p-6 w-full max-w-sm text-center">
+      <h3 id="modal-title" class="text-2xl font-bold mb-2">Success!</h3>
+      <p id="modal-message" class="text-gray-600 mb-4">Your request has been processed.</p>
+      <button id="modal-close-btn" class="px-6 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition">Close</button>
+    </div>
+  </div>
+
+  
+      <script src="js/index.js"></script>
+
+</body>
+</html>
